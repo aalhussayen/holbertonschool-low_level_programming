@@ -13,3 +13,5 @@ Practice with functions and nested loops in C.
 - 8-print_square.c: prints a square.
 - 9-fizz_buzz.c: prints the Fizz-Buzz sequence from 1 to 100.
 - 10-print_triangle.c: prints a triangle.
+- 100-prime_factor.c: prints the largest prime factor of 612852475143.
+- 101-print_number.c: prints an integer.
