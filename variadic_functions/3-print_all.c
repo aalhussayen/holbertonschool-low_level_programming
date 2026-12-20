@@ -3,59 +3,37 @@
 #include <stdio.h>
 
 /**
- * struct type - a format character and its print function
+ * print_arg - prints the next argument according to its format character
  * @c: the format character
- * @f: function that prints the matching argument
- */
-typedef struct type
-{
-	char c;
-	void (*f)(char *sep, va_list *args);
-} type_t;
-
-/**
- * print_char - prints a char
- * @sep: separator to print before it
+ * @sep: separator to print before the argument
  * @args: list of arguments
+ *
+ * Return: 1 if something was printed, otherwise 0
  */
-void print_char(char *sep, va_list *args)
-{
-	printf("%s%c", sep, va_arg(*args, int));
-}
-
-/**
- * print_int - prints an integer
- * @sep: separator to print before it
- * @args: list of arguments
- */
-void print_int(char *sep, va_list *args)
-{
-	printf("%s%d", sep, va_arg(*args, int));
-}
-
-/**
- * print_float - prints a float
- * @sep: separator to print before it
- * @args: list of arguments
- */
-void print_float(char *sep, va_list *args)
-{
-	printf("%s%f", sep, va_arg(*args, double));
-}
-
-/**
- * print_string - prints a string
- * @sep: separator to print before it
- * @args: list of arguments
- */
-void print_string(char *sep, va_list *args)
+static int print_arg(char c, char *sep, va_list *args)
 {
 	char *str;
 
-	str = va_arg(*args, char *);
-	if (str == NULL)
-		str = "(nil)";
-	printf("%s%s", sep, str);
+	switch (c)
+	{
+	case 'c':
+		printf("%s%c", sep, va_arg(*args, int));
+		return (1);
+	case 'i':
+		printf("%s%d", sep, va_arg(*args, int));
+		return (1);
+	case 'f':
+		printf("%s%f", sep, va_arg(*args, double));
+		return (1);
+	case 's':
+		str = va_arg(*args, char *);
+		if (str == NULL)
+			str = "(nil)";
+		printf("%s%s", sep, str);
+		return (1);
+	}
+
+	return (0);
 }
 
 /**
@@ -64,15 +42,8 @@ void print_string(char *sep, va_list *args)
  */
 void print_all(const char * const format, ...)
 {
-	type_t types[] = {
-		{'c', print_char},
-		{'i', print_int},
-		{'f', print_float},
-		{'s', print_string},
-		{'\0', NULL}
-	};
 	va_list args;
-	int i, j;
+	int i;
 	char *sep;
 
 	va_start(args, format);
@@ -81,14 +52,8 @@ void print_all(const char * const format, ...)
 
 	while (format != NULL && format[i] != '\0')
 	{
-		j = 0;
-		while (types[j].f != NULL && types[j].c != format[i])
-			j++;
-		if (types[j].f != NULL)
-		{
-			types[j].f(sep, &args);
+		if (print_arg(format[i], sep, &args))
 			sep = ", ";
-		}
 		i++;
 	}
 
