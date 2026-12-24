@@ -1,0 +1,14 @@
+# Doubly linked lists
+
+C functions for working with doubly linked `dlistint_t` lists.
+
+| File | Description |
+|------|-------------|
+| `0-print_dlistint.c` | Prints all elements of a list |
+| `1-dlistint_len.c` | Returns the number of elements |
+| `2-add_dnodeint.c` | Adds a node at the beginning |
+| `3-add_dnodeint_end.c` | Adds a node at the end |
+| `4-free_dlistint.c` | Frees a list |
+| `5-get_dnodeint.c` | Returns the nth node |
+| `6-sum_dlistint.c` | Returns the sum of all the data |
+| `7-insert_dnodeint.c` | Inserts a node at a given index |
