@@ -12,3 +12,4 @@ C functions for working with doubly linked `dlistint_t` lists.
 | `5-get_dnodeint.c` | Returns the nth node |
 | `6-sum_dlistint.c` | Returns the sum of all the data |
 | `7-insert_dnodeint.c` | Inserts a node at a given index |
+| `8-delete_dnodeint.c` | Deletes the node at a given index |
